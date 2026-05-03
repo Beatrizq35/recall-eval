@@ -1,0 +1,3 @@
+# Esta pasta armazena os textos extraídos pelos PDFs (Fase 1)
+# e os relatórios de avaliação gerados (Fase 2).
+# Os arquivos gerados são ignorados pelo .gitignore.
