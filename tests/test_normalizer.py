@@ -51,6 +51,26 @@ class TestNormalize:
         result = normalize("hello\u00a0world")
         assert result == "hello world"
 
+    def test_repeated_header_removed(self):
+        text = (
+            "HEADER LINE\n\n"
+            "First paragraph.\n\n"
+            "HEADER LINE\n\n"
+            "Second paragraph."
+        )
+        assert "header line" not in normalize(text)
+        assert normalize(text) == "first paragraph. second paragraph."
+
+    def test_repeated_footer_removed(self):
+        text = (
+            "Paragraph one.\n"
+            "FOOTER\n\n"
+            "Paragraph two.\n"
+            "FOOTER\n"
+        )
+        assert "footer" not in normalize(text)
+        assert normalize(text) == "paragraph one. paragraph two."
+
 
 # ---------------------------------------------------------------------------
 # chunk_text()
